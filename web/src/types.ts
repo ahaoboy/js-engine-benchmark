@@ -1,6 +1,6 @@
 export type DataItem = {
   time: number;
-  data: Record<string, Record<string, string>>;
+  data: Record<string, Record<string, string | number>>;
 };
 
 /** One entry of the repository's info.json. */
@@ -13,26 +13,3 @@ export type EngineInfo = {
   description?: string;
   lang?: string;
 };
-
-/** Implementation language of an engine, with how many engines use it. */
-export type LanguageOption = {
-  name: string;
-  count: number;
-};
-
-export type Serie = {
-  name: string;
-  type: string;
-  smooth: boolean;
-  data: (number | undefined)[];
-};
-
-/** Colors handed to ECharts so its text stays legible in light and dark mode. */
-export type ChartTheme = {
-  text: string;
-  axis: string;
-  splitLine: string;
-  tooltipBg: string;
-  tooltipText: string;
-};
-

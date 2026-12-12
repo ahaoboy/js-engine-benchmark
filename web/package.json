@@ -12,11 +12,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@emotion/react": "catalog:",
-    "@emotion/styled": "catalog:",
-    "@mui/material": "catalog:",
-    "@mui/styled-engine": "catalog:",
-    "echarts": "catalog:",
+    "@tanstack/charts": "catalog:",
+    "lucide-react": "catalog:",
+    "@fontsource-variable/inter": "catalog:",
     "nuqs": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"
