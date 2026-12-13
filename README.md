@@ -16,7 +16,27 @@ npm run update:doc
 webui: https://ahaoboy.github.io/js-engine-benchmark/
 
 
-## Benchmark version 9
+## Benchmark version 10
+
+Version 10 keeps RayTrace and adds RayTraceFrames. The original benchmark
+sums brightness along the diagonal of a 20×20 image. RayTraceFrames uses
+the same ray tracer and checks all 1,200 RGB channels in each frame.
+
+- RayTraceImage renders the original scene to a framebuffer.
+- RayTraceAnimation renders four deterministic frames with changes to
+  the camera, sphere positions, lighting and material colour.
+
+Each timed invocation reads back the completed frames in row order,
+rounds each channel to eight bits and checks a separate hash per frame.
+A mismatch suppresses the overall score. RayTraceFrames scores 100 times
+the geometric mean of the two frame rates, including scene construction
+and validation. All eleven suites have equal weight in the overall score.
+
+After building, run `node dist/raytrace-frames.js` to isolate the new
+suite. Compare aggregate scores, scores per MB and elapsed times only
+within the same benchmark version.
+
+### Changes in version 9
 
 Version 9 adds SplayPayload to the nine suites in version 8. All ten suites
 have equal weight in the overall geometric mean. The original Splay

@@ -42,14 +42,18 @@ const testNames = loadMatches
   .filter((name) => name !== baseName);
 
 // 3. Generate standalone files: base.js + one test + runner
+const dependencies: Record<string, string> = {
+  "splay-payload.js": "splay.js",
+  "raytrace-frames.js": "raytrace.js",
+};
 for (const testName of testNames) {
+  const dependency = dependencies[testName];
   const testBaseName = basename(testName, ".js");
   const individualContent = [
     fileContents[baseName],
-    // The payload tests share the original tree. In the standalone build
-    // retain its definitions and clear its registration before loading them.
-    ...(testName === "splay-payload.js"
-      ? [fileContents["splay.js"], "BenchmarkSuite.suites.length = 0;"]
+    // Reuse definitions without running the dependency's own benchmark.
+    ...(dependency
+      ? [fileContents[dependency], "BenchmarkSuite.suites.length = 0;"]
       : []),
     fileContents[testName],
     runnerCode,

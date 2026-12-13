@@ -36,6 +36,7 @@ const SUITES = [
   "Splay",
   "NavierStokes",
   "SplayPayload",
+  "RayTraceFrames",
 ];
 
 /** Benchmark fields kept in the final result. */
@@ -424,7 +425,7 @@ async function main() {
 
       const json = toJSON(out);
       // The runner suppresses Score on any failed check. Do not publish
-      // partial timings, or accept a stale bundle without the payload suite.
+      // partial timings, or accept a stale bundle missing a suite.
       if (!json.Score || !json["Suite version"] || SUITES.some((key) => !(key in json))) {
         throw new Error("Incomplete benchmark output for " + name);
       }

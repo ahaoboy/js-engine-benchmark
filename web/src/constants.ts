@@ -20,6 +20,7 @@ export const Kind = [
   "Splay",
   "NavierStokes",
   "SplayPayload",
+  "RayTraceFrames",
   "Score",
   "Score/MB",
   "Time(s)",

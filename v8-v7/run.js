@@ -37,6 +37,7 @@ load('regexp-results.js');
 load('splay.js');
 load('navier-stokes.js');
 load('splay-payload.js');
+load('raytrace-frames.js');
 
 var success = true;
 
