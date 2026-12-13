@@ -1,6 +1,6 @@
-// Standalone companion to Splay. Use the original tree implementation but
+// Use the original Splay tree implementation but
 // make the values observable across searches, rotations and removals.
-(function (report) {
+(function () {
   function populated(depth, id) {
     if (depth === 0) {
       return { array: [id, id + 1, id + 2, id + 3], string: 'item-' + id };
@@ -77,27 +77,22 @@
     return hash;
   }
 
-  function measure(name, full, expected) {
+  function checked(full, expected) {
     var seeds = [17, 12345, 54321];
-    function run() {
+    return function () {
       for (var i = 0; i < seeds.length; i++) {
         var checksum = batch(seeds[i], full);
         if (checksum !== expected[i]) {
-          throw new Error(name + ' seed ' + seeds[i] + ' checksum ' + checksum);
+          throw new Error('Splay payload seed ' + seeds[i] + ' checksum ' + checksum);
         }
       }
-    }
-    run();
-    var start = +new Date();
-    var count = 0;
-    do {
-      run();
-      count += seeds.length;
-      var elapsed = +new Date() - start;
-    } while (elapsed < 1000);
-    report(name + ': ' + (count * 1000 / elapsed).toFixed(2) + ' batches/s');
+    };
   }
 
-  measure('SplayPayloadEdit', false, [1811402356, 183495307, 516377734]);
-  measure('SplayPayloadScan', true, [694333559, 1961883051, 371344995]);
-})(typeof print === 'function' ? print : function (line) { console.log(line); });
+  // Three batches per invocation. A reference of three seconds makes
+  // the suite score 100 times the geometric mean of the two batch rates.
+  new BenchmarkSuite('SplayPayload', 3000000, [
+    new Benchmark('SplayPayloadEdit', checked(false, [1811402356, 183495307, 516377734])),
+    new Benchmark('SplayPayloadScan', checked(true, [694333559, 1961883051, 371344995]))
+  ]);
+})();

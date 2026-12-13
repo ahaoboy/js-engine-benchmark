@@ -35,6 +35,7 @@ load('earley-boyer.js');
 load('regexp.js');
 load('splay.js');
 load('navier-stokes.js');
+load('splay-payload.js');
 
 var success = true;
 
@@ -57,7 +58,7 @@ function PrintScore(score) {
   // FIXME: always print score?
   if (success) {
     print('----');
-    // print('Score (version ' + BenchmarkSuite.version + '): ' + score);
+    print('Suite version: ' + BenchmarkSuite.version);
     print('Score: ' + score);
   }
 }

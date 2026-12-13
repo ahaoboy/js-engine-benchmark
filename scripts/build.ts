@@ -46,6 +46,11 @@ for (const testName of testNames) {
   const testBaseName = basename(testName, ".js");
   const individualContent = [
     fileContents[baseName],
+    // The payload tests share the original tree. In the standalone build
+    // retain its definitions and clear its registration before loading them.
+    ...(testName === "splay-payload.js"
+      ? [fileContents["splay.js"], "BenchmarkSuite.suites.length = 0;"]
+      : []),
     fileContents[testName],
     runnerCode,
   ].join("\n");
@@ -69,12 +74,3 @@ if (buf) {
   writeFileSync(join(distPath, zipName), buf);
 }
 console.log(`✓ Generated dist/${zipName}`);
-
-// Keep the optional payload workload outside the versioned suite and zip.
-const payload = readFileSync(join(codeRoot, "splay-payload.js"), "utf8");
-writeFileSync(join(distPath, "splay-payload.js"), [
-  fileContents[baseName],
-  fileContents["splay.js"],
-  payload,
-].join("\n"));
-console.log("✓ Generated dist/splay-payload.js");

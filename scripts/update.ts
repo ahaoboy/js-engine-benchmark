@@ -39,6 +39,8 @@ const RESULT_FIELDS = new Set([
   "RegExp",
   "Splay",
   "NavierStokes",
+  "SplayPayload",
+  "Suite version",
   "Score",
   "Score/MB",
   "Time(s)",
@@ -416,6 +418,11 @@ async function main() {
       const elapsed = ((Date.now() - startTime) / 1000) | 0;
 
       const json = toJSON(out);
+      // The runner suppresses Score on any failed check. Do not publish
+      // partial timings, or accept a stale bundle without the payload suite.
+      if (!json.Score || !json["Suite version"] || !("SplayPayload" in json)) {
+        throw new Error("Incomplete benchmark output for " + name);
+      }
       console.error("json:", JSON.stringify(json));
       for (const [key, value] of Object.entries(json)) {
         (data[key] ??= {})[name] = value;

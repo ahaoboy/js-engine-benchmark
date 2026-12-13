@@ -16,23 +16,28 @@ npm run update:doc
 webui: https://ahaoboy.github.io/js-engine-benchmark/
 
 
-## Optional Splay payload benchmark
+## Splay payloads in benchmark version 9
 
-Run `npm run build`, then pass `dist/splay-payload.js` to an engine, for example
-`node dist/splay-payload.js`. This standalone script uses the existing Splay
-tree. It leaves the v8-v7 score, leaderboard and zip contents unchanged.
+The main run includes both Splay and SplayPayload. The original Splay
+workload checks tree keys. SplayPayload also checks the values after
+lookups, rotations and removals. It contributes one score to the overall
+geometric mean, with the same weight as each other suite.
 
-- **SplayPayloadEdit** edits one leaf of the original payload and reads it
+- SplayPayloadEdit edits one leaf of the original payload and reads it
   back after a second lookup and removal.
-- **SplayPayloadScan** gives each leaf distinct data and reads the entire
+- SplayPayloadScan gives each leaf distinct data and reads the entire
   payload after the edit and removal.
 
 Each batch starts with 256 records, replaces 1,024 records and reads all
-surviving payloads in key order. Both cases check object identity, sibling
-isolation, key ordering and a checksum for each of three fixed seeds.
-After warming up, each case repeats all three seeds for at least one second
-and reports checked batches per second. Higher is faster. Compare the same
-case across engines. The two cases do different amounts of work.
+surviving payloads in key order. Every timed invocation runs three fixed
+seeds and checks identity, sibling isolation, key order and checksums.
+A failed check suppresses the overall score. The SplayPayload score is
+100 times the geometric mean of the two rates in batches per second.
+
+After building, run `node dist/run.js` for the full suite or
+`node dist/splay-payload.js` to isolate SplayPayload. Compare overall
+scores, scores per MB and elapsed times only within a suite version.
+Tables without a SplayPayload row contain older results.
 
 ## Engine & Runtime (43/50)
 

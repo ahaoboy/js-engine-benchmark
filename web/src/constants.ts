@@ -18,6 +18,7 @@ export const Kind = [
   "RegExp",
   "Splay",
   "NavierStokes",
+  "SplayPayload",
   "Score",
   "Score/MB",
   "Time(s)",
