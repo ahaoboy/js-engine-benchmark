@@ -41,6 +41,11 @@ const testNames = loadMatches
   .map((m) => m[1])
   .filter((name) => name !== baseName);
 
+// Keep supplemental workloads out of the historical eight-suite score.
+const supplemental = "regexp-results.js";
+testNames.push(supplemental);
+fileContents[supplemental] = readFileSync(join(codeRoot, supplemental), "utf8");
+
 // 3. Generate standalone files: base.js + one test + runner
 for (const testName of testNames) {
   const testBaseName = basename(testName, ".js");

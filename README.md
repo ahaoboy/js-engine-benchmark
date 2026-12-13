@@ -16,6 +16,21 @@ npm run update:doc
 webui: https://ahaoboy.github.io/js-engine-benchmark/
 
 
+## Standalone RegExp results benchmark
+
+After building, run `node dist/regexp-results.js` or pass the same file to
+another JavaScript shell. It is also included in `dist/v7v8.zip`.
+
+The original RegExp workload discards return values. This companion processes
+four deterministic batches of request logs and JavaScript source per iteration.
+It splits lines, extracts request fields, normalizes numeric URL segments and
+records function names and positions. Input generation runs outside the timer.
+Each timed iteration checks the complete report against a fixed checksum.
+A mismatch prints an error and suppresses the score.
+
+The standalone score is iterations per second, higher is faster. The combined
+eight-suite score and the original RegExp workload remain unchanged.
+
 ## Engine & Runtime (43/50)
 
 | name | lang | repo | score | platform | description |
