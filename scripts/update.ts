@@ -25,21 +25,26 @@ const SKIP_BINS = new Set(["engine262", "rhino", "hako", "nova", "JerryScript"])
 /** Engines that do not report a version. */
 const NO_VERSION_BINS = new Set(["primjs", "rquickjs", "goja", "mozjs", "jint-cli", "jsc", "cyjs"]);
 
-/** Benchmark fields kept in the final result. */
-const RESULT_FIELDS = new Set([
-  "Version",
-  "Total size",
-  "Exe size",
-  "Dll size",
+const SUITES = [
   "Richards",
   "DeltaBlue",
   "Crypto",
   "RayTrace",
   "EarleyBoyer",
   "RegExp",
+  "RegExpResults",
   "Splay",
   "NavierStokes",
   "SplayPayload",
+];
+
+/** Benchmark fields kept in the final result. */
+const RESULT_FIELDS = new Set([
+  "Version",
+  "Total size",
+  "Exe size",
+  "Dll size",
+  ...SUITES,
   "Suite version",
   "Score",
   "Score/MB",
@@ -420,7 +425,7 @@ async function main() {
       const json = toJSON(out);
       // The runner suppresses Score on any failed check. Do not publish
       // partial timings, or accept a stale bundle without the payload suite.
-      if (!json.Score || !json["Suite version"] || !("SplayPayload" in json)) {
+      if (!json.Score || !json["Suite version"] || SUITES.some((key) => !(key in json))) {
         throw new Error("Incomplete benchmark output for " + name);
       }
       console.error("json:", JSON.stringify(json));
