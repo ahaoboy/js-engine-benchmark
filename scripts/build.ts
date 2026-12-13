@@ -69,3 +69,12 @@ if (buf) {
   writeFileSync(join(distPath, zipName), buf);
 }
 console.log(`✓ Generated dist/${zipName}`);
+
+// Keep the optional payload workload outside the versioned suite and zip.
+const payload = readFileSync(join(codeRoot, "splay-payload.js"), "utf8");
+writeFileSync(join(distPath, "splay-payload.js"), [
+  fileContents[baseName],
+  fileContents["splay.js"],
+  payload,
+].join("\n"));
+console.log("✓ Generated dist/splay-payload.js");
