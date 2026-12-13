@@ -1,5 +1,5 @@
-// Standalone companion to RegExp. The runner reports 100 * reference / usec,
-// so a reference of 10000 gives completed batches per second.
+// The runner reports 100 * reference / usec, so a reference of 10000
+// gives complete iterations per second for this workload.
 new BenchmarkSuite('RegExpResults', 10000, [
   new Benchmark('RegExpResults', runRegExpResults, setupRegExpResults)
 ]);

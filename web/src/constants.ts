@@ -16,6 +16,7 @@ export const Kind = [
   "RayTrace",
   "EarleyBoyer",
   "RegExp",
+  "RegExpResults",
   "Splay",
   "NavierStokes",
   "Score",

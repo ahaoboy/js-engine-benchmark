@@ -19,7 +19,7 @@ import { BenchmarkChart } from "./BenchmarkChart";
 import { EngineCheckboxes } from "./EngineCheckboxes";
 import { OS, Kind, REPO_URL } from "./constants";
 import { EngineLabel } from "./EngineLogo";
-import { format, getNames, latest } from "./data";
+import { comparableRuns, format, getNames, latest } from "./data";
 import type { DataItem } from "./types";
 import "@fontsource-variable/inter/index.css";
 import "./style.css";
@@ -93,11 +93,12 @@ export default function App() {
     () => [...new Set(selection ?? [])].filter((n) => engines.includes(n)),
     [selection, engines],
   );
+  const history = useMemo(() => comparableRuns(data, kind), [data, kind]);
   const rows = useMemo(
-    () => latest(data, selected, kind),
-    [data, selected, kind],
+    () => latest(history, selected, kind),
+    [history, selected, kind],
   );
-  const runs = data.slice(-Math.max(2, count));
+  const runs = history.slice(-Math.max(2, count));
   const ranking = chart === "ranking";
   const max = rows[0]?.value;
   return (

@@ -37,6 +37,7 @@ const RESULT_FIELDS = new Set([
   "RayTrace",
   "EarleyBoyer",
   "RegExp",
+  "RegExpResults",
   "Splay",
   "NavierStokes",
   "Score",
