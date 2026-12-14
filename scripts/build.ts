@@ -46,6 +46,11 @@ for (const testName of testNames) {
   const testBaseName = basename(testName, ".js");
   const individualContent = [
     fileContents[baseName],
+    // The payload tests share the original tree. In the standalone build
+    // retain its definitions and clear its registration before loading them.
+    ...(testName === "splay-payload.js"
+      ? [fileContents["splay.js"], "BenchmarkSuite.suites.length = 0;"]
+      : []),
     fileContents[testName],
     runnerCode,
   ].join("\n");
