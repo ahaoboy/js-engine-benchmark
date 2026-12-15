@@ -19,7 +19,7 @@ import { BenchmarkChart } from "./BenchmarkChart";
 import { EngineCheckboxes } from "./EngineCheckboxes";
 import { OS, Kind, REPO_URL } from "./constants";
 import { EngineLabel } from "./EngineLogo";
-import { format, getNames, latest } from "./data";
+import { comparableRuns, format, getNames, latest, suiteVersion } from "./data";
 import type { DataItem } from "./types";
 import "@fontsource-variable/inter/index.css";
 import "./style.css";
@@ -80,12 +80,13 @@ export default function App() {
       });
     return () => controller.abort();
   }, [os]);
+  const history = useMemo(() => comparableRuns(data, kind), [data, kind]);
   const engines = useMemo(() => {
     const last = data.at(-1)?.data[sort];
-    return getNames(data).sort(
+    return getNames(history).sort(
       (a, b) => Number(last?.[b] || 0) - Number(last?.[a] || 0),
     );
-  }, [data, sort]);
+  }, [data, history, sort]);
   useEffect(() => {
     if (engines.length && selection === null) setSelection(engines.slice(0, 3));
   }, [engines, selection, setSelection]);
@@ -94,10 +95,10 @@ export default function App() {
     [selection, engines],
   );
   const rows = useMemo(
-    () => latest(data, selected, kind),
-    [data, selected, kind],
+    () => latest(history, selected, kind),
+    [history, selected, kind],
   );
-  const runs = data.slice(-Math.max(2, count));
+  const runs = history.slice(-Math.max(2, count));
   const ranking = chart === "ranking";
   const max = rows[0]?.value;
   return (
@@ -212,6 +213,8 @@ export default function App() {
                       {kind} {ranking ? "ranking" : "over time"}
                     </h2>
                     <p>
+                      {["Score", "Score/MB", "Time(s)"].includes(kind) &&
+                        `Suite v${suiteVersion(runs[0])} · `}
                       {ranking
                         ? "Latest available results"
                         : date(runs[0].time) + " – " + date(runs.at(-1)!.time)}

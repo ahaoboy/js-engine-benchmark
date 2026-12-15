@@ -16,6 +16,67 @@ npm run update:doc
 webui: https://ahaoboy.github.io/js-engine-benchmark/
 
 
+## Benchmark version 10
+
+Version 10 keeps RayTrace and adds RayTraceFrames. The original benchmark
+sums brightness along the diagonal of a 20×20 image. RayTraceFrames uses
+the same ray tracer and checks all 1,200 RGB channels in each frame.
+
+- RayTraceImage renders the original scene to a framebuffer.
+- RayTraceAnimation renders four deterministic frames with changes to
+  the camera, sphere positions, lighting and material colour.
+
+Each timed invocation reads back the completed frames in row order,
+rounds each channel to eight bits and checks a separate hash per frame.
+A mismatch suppresses the overall score. RayTraceFrames scores 100 times
+the geometric mean of the two frame rates, including scene construction
+and validation. All eleven suites have equal weight in the overall score.
+
+After building, run `node dist/raytrace-frames.js` to isolate the new
+suite. Compare aggregate scores, scores per MB and elapsed times only
+within the same benchmark version.
+
+### Changes in version 9
+
+Version 9 adds SplayPayload to the nine suites in version 8. All ten suites
+have equal weight in the overall geometric mean. The original Splay
+workload checks tree keys. SplayPayload also checks the values after
+lookups, rotations and removals.
+
+- SplayPayloadEdit edits one leaf of the original payload and reads it
+  back after a second lookup and removal.
+- SplayPayloadScan gives each leaf distinct data and reads the entire
+  payload after the edit and removal.
+
+Each batch starts with 256 records, replaces 1,024 records and reads all
+surviving payloads in key order. Every timed invocation runs three fixed
+seeds and checks identity, sibling isolation, key order and checksums.
+A failed check suppresses the overall score. The SplayPayload score is
+100 times the geometric mean of the two rates in batches per second.
+
+After building, run `node dist/run.js` for the full suite or
+`node dist/splay-payload.js` to isolate SplayPayload. Compare overall
+scores, scores per MB and elapsed times only within a suite version.
+Tables without a SplayPayload row contain older results.
+
+### Changes in version 8
+
+Version 8 includes both RegExp and RegExpResults in the main run. Each of the
+nine workloads has equal weight in the geometric mean. Overall scores, scores
+per MB and total run times are not comparable with version 7. Tables without a
+RegExpResults row contain older measurements.
+
+The original RegExp workload discards return values. RegExpResults uses
+match captures and replacement strings to build a report. It parses request
+logs, normalizes numeric URL segments and records function names and positions
+from JavaScript source. Each iteration processes four deterministic input
+sets generated outside the timer. A checksum mismatch or invalid global
+match prevents the runner from printing an overall score.
+
+After building, run `node dist/run.js` for the full suite or
+`node dist/regexp-results.js` to isolate the new workload. Its individual
+score measures complete iterations per second, including validation.
+
 ## Engine & Runtime (43/50)
 
 | name | lang | repo | score | platform | description |

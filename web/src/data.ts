@@ -55,6 +55,23 @@ export function reading(run: DataItem, name: string, kind: string) {
   };
 }
 
+// Historical snapshots predate the explicit suite version row.
+export function suiteVersion(run: DataItem) {
+  const reported = Object.values(run.data["Suite version"] ?? {})[0];
+  if (reported) return Number(reported);
+  return "RegExpResults" in run.data ? 8 : 7;
+}
+
+// Aggregate scores and elapsed time depend on the set of workloads.
+// Never fall back to an older suite for an engine missing a current score.
+export function comparableRuns(data: DataItem[], kind: string) {
+  if (kind !== "Score" && kind !== "Score/MB" && kind !== "Time(s)") return data;
+  const last = data.at(-1);
+  if (!last) return data;
+  const version = suiteVersion(last);
+  return data.filter((run) => suiteVersion(run) === version);
+}
+
 export function latest(data: DataItem[], names: string[], kind: string) {
   return names
     .flatMap((name) => {
