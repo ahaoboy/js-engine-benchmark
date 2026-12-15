@@ -16,6 +16,24 @@ npm run update:doc
 webui: https://ahaoboy.github.io/js-engine-benchmark/
 
 
+## Benchmark version 8
+
+Version 8 includes both RegExp and RegExpResults in the main run. Each of the
+nine workloads has equal weight in the geometric mean. Overall scores, scores
+per MB and total run times are not comparable with version 7. Tables without a
+RegExpResults row contain older measurements.
+
+The original RegExp workload discards return values. RegExpResults uses
+match captures and replacement strings to build a report. It parses request
+logs, normalizes numeric URL segments and records function names and positions
+from JavaScript source. Each iteration processes four deterministic input
+sets generated outside the timer. A checksum mismatch or invalid global
+match prevents the runner from printing an overall score.
+
+After building, run `node dist/run.js` for the full suite or
+`node dist/regexp-results.js` to isolate the new workload. Its individual
+score measures complete iterations per second, including validation.
+
 ## Engine & Runtime (43/50)
 
 | name | lang | repo | score | platform | description |

@@ -55,6 +55,14 @@ export function reading(run: DataItem, name: string, kind: string) {
   };
 }
 
+// The ninth workload changes the composite and total runtime. Keep older
+// runs for individual metrics, but never rank an old score against a new one.
+export function comparableRuns(data: DataItem[], kind: string) {
+  if (kind !== "Score" && kind !== "Score/MB" && kind !== "Time(s)") return data;
+  const current = data.filter((run) => "RegExpResults" in run.data);
+  return current.length ? current : data;
+}
+
 export function latest(data: DataItem[], names: string[], kind: string) {
   return names
     .flatMap((name) => {
