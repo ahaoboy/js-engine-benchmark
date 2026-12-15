@@ -30,7 +30,6 @@ const initials = new Map(
 );
 
 const darkMarks = new Set([
-  "ant",
   "bare",
   "boa",
   "deno",

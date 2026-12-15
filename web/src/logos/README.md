@@ -2,11 +2,10 @@
 
 These assets identify the engines or their parent projects. Rights remain with their respective owners.
 Devicon artwork is distributed under the [MIT licence](https://github.com/devicons/devicon/blob/master/LICENSE).
-The ant is [Twemoji](https://github.com/twitter/twemoji) by Twitter and other contributors, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 - [JavaScriptCore.png](https://webkit.org/apple-touch-icon.png)
 - [JerryScript.png](https://raw.githubusercontent.com/jerryscript-project/jerryscript/HEAD/LOGO.png)
-- [ant.svg](https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f41c.svg)
+- [ant.png](https://antjs.org/favicon.png)
 - [bare.svg](https://raw.githubusercontent.com/holepunchto/bare/HEAD/media/logo-dark.svg)
 - [beastjs.svg](https://raw.githubusercontent.com/liustack/beastjs/HEAD/assets/brand/beastjs-icon-small.svg)
 - [boa.png](https://raw.githubusercontent.com/boa-dev/boa/refs/tags/v0.21/assets/logo.png)
